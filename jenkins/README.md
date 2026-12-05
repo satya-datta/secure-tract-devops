@@ -31,3 +31,4 @@ In **Manage Jenkins → Credentials → System → Global credentials**, add:
    - **Branch Specifier:** `*/main` (or `*/develop`)
    - **Script Path:** `Jenkinsfile`
 3. Click **Save** and **Build Now**.
+

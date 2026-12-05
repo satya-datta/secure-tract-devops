@@ -131,3 +131,4 @@ test('errorHandler maps Prisma P2002 and P2025 errors cleanly', () => {
   assert.equal(appErrRes.statusCode, 403);
   assert.equal(appErrRes.body.message, 'Forbidden resource');
 });
+
