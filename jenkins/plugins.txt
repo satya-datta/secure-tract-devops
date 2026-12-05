@@ -1,0 +1,15 @@
+configuration-as-code
+credentials-binding
+docker-commons
+docker-workflow
+git
+github
+github-branch-source
+htmlpublisher
+junit
+pipeline-stage-view
+pipeline-utility-steps
+sonar
+timestamper
+workflow-aggregator
+ws-cleanup
