@@ -40,3 +40,4 @@ test('validateStudentForm catches missing fields and out-of-range GPA/semester',
   });
   assert.deepEqual(valid, {});
 });
+

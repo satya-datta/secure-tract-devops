@@ -37,3 +37,4 @@ git push -u origin feature/student-search-filter
    ```
 3. In Jenkins (`http://localhost:8080`), create a **Pipeline** or **Multibranch Pipeline** job pointing to your GitHub repository URL and set Script Path to `Jenkinsfile`.
 4. Add a GitHub webhook (`http://<your-jenkins-host>/github-webhook/`) for automatic CI triggers on push and pull requests.
+

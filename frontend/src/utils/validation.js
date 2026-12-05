@@ -31,3 +31,4 @@ export function validateStudentForm(form) {
 
   return errors;
 }
+

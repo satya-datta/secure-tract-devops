@@ -22,3 +22,4 @@ COPY casc.yaml /usr/share/jenkins/ref/casc.yaml
 
 ENV CASC_JENKINS_CONFIG=/usr/share/jenkins/ref/casc.yaml
 ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
+

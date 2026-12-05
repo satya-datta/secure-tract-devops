@@ -9,3 +9,4 @@ Describe the changes made in this pull request and which phase/course outcome it
 - [ ] No secrets, `.env` files, or credentials committed
 - [ ] Docker Compose services start cleanly (`docker compose up --build -d`)
 - [ ] Security scans (`npm audit`, Gitleaks, SonarQube, Trivy) reviewed
+
