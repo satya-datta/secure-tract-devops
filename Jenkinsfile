@@ -29,9 +29,9 @@ pipeline {
     stage('Backend Install & Tests') {
       steps {
         sh '''
-          docker run --rm \
-            -v "${WORKSPACE}/backend:/app" \
-            -w /app \
+          docker run --rm --user 1000:1000 -e HOME=/tmp \
+            --volumes-from securetrack-jenkins \
+            -w "${WORKSPACE}/backend" \
             node:22-alpine \
             sh -c "npm ci && npx prisma generate && npm run test:ci"
         '''
@@ -46,9 +46,9 @@ pipeline {
     stage('Frontend Install, Tests & Build') {
       steps {
         sh '''
-          docker run --rm \
-            -v "${WORKSPACE}/frontend:/app" \
-            -w /app \
+          docker run --rm --user 1000:1000 -e HOME=/tmp \
+            --volumes-from securetrack-jenkins \
+            -w "${WORKSPACE}/frontend" \
             node:22-alpine \
             sh -c "npm ci && npm run test:ci && npm run build"
         '''
@@ -63,9 +63,9 @@ pipeline {
     stage('Security Audit (Baseline)') {
       steps {
         sh '''
-          docker run --rm -v "${WORKSPACE}/backend:/app" -w /app node:22-alpine \
+          docker run --rm --user 1000:1000 -e HOME=/tmp --volumes-from securetrack-jenkins -w "${WORKSPACE}/backend" node:22-alpine \
             sh -c "npm audit --omit=dev --json > npm-audit-backend.json || true"
-          docker run --rm -v "${WORKSPACE}/frontend:/app" -w /app node:22-alpine \
+          docker run --rm --user 1000:1000 -e HOME=/tmp --volumes-from securetrack-jenkins -w "${WORKSPACE}/frontend" node:22-alpine \
             sh -c "npm audit --omit=dev --json > npm-audit-frontend.json || true"
           cp backend/npm-audit-backend.json "${REPORTS_DIR}/"
           cp frontend/npm-audit-frontend.json "${REPORTS_DIR}/"
