@@ -96,10 +96,10 @@ pipeline {
         withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
           sh '''
             echo "${DH_PASS}" | docker login -u "${DH_USER}" --password-stdin
-            docker push "${BACKEND_REPO}:${IMAGE_TAG}"
-            docker push "${FRONTEND_REPO}:${IMAGE_TAG}"
-            docker push "${BACKEND_REPO}:latest"
-            docker push "${FRONTEND_REPO}:latest"
+            for i in 1 2 3; do docker push "${BACKEND_REPO}:${IMAGE_TAG}" && break || sleep 15; done
+            for i in 1 2 3; do docker push "${FRONTEND_REPO}:${IMAGE_TAG}" && break || sleep 15; done
+            for i in 1 2 3; do docker push "${BACKEND_REPO}:latest" && break || sleep 15; done
+            for i in 1 2 3; do docker push "${FRONTEND_REPO}:latest" && break || sleep 15; done
             docker logout
           '''
         }
