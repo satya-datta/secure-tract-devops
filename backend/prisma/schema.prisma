@@ -20,6 +20,25 @@ enum StudentStatus {
   SUSPENDED
 }
 
+enum EnrollmentStatus {
+  ENROLLED
+  COMPLETED
+  DROPPED
+}
+
+enum AnnouncementCategory {
+  GENERAL
+  EXAM
+  SECURITY
+  DEADLINE
+}
+
+enum AnnouncementPriority {
+  NORMAL
+  IMPORTANT
+  URGENT
+}
+
 model Role {
   id          String   @id @default(uuid())
   name        RoleName @unique
@@ -32,18 +51,19 @@ model Role {
 }
 
 model User {
-  id           String    @id @default(uuid())
-  email        String    @unique
-  passwordHash String    @map("password_hash")
-  firstName    String    @map("first_name")
-  lastName     String    @map("last_name")
-  isActive     Boolean   @default(true) @map("is_active")
-  lastLoginAt  DateTime? @map("last_login_at")
-  roleId       String    @map("role_id")
-  role         Role      @relation(fields: [roleId], references: [id], onDelete: Restrict)
-  student      Student?
-  createdAt    DateTime  @default(now()) @map("created_at")
-  updatedAt    DateTime  @updatedAt @map("updated_at")
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String         @map("password_hash")
+  firstName     String         @map("first_name")
+  lastName      String         @map("last_name")
+  isActive      Boolean        @default(true) @map("is_active")
+  lastLoginAt   DateTime?      @map("last_login_at")
+  roleId        String         @map("role_id")
+  role          Role           @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  student       Student?
+  announcements Announcement[]
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
 
   @@index([roleId])
   @@map("users")
@@ -64,6 +84,7 @@ model Student {
   address        String?
   userId         String?       @unique @map("user_id")
   user           User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  enrollments    Enrollment[]
   createdAt      DateTime      @default(now()) @map("created_at")
   updatedAt      DateTime      @updatedAt @map("updated_at")
 
@@ -73,3 +94,52 @@ model Student {
   @@map("students")
 }
 
+model Course {
+  id          String       @id @default(uuid())
+  code        String       @unique
+  title       String
+  department  String
+  credits     Int          @default(3)
+  instructor  String
+  semester    Int          @default(1)
+  maxCapacity Int          @default(40) @map("max_capacity")
+  enrollments Enrollment[]
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@index([department])
+  @@map("courses")
+}
+
+model Enrollment {
+  id            String           @id @default(uuid())
+  studentId     String           @map("student_id")
+  courseId      String           @map("course_id")
+  status        EnrollmentStatus @default(ENROLLED)
+  grade         String?
+  attendancePct Float            @default(100.0) @map("attendance_pct")
+  enrolledAt    DateTime         @default(now()) @map("enrolled_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+  student       Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course        Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId])
+  @@index([studentId])
+  @@index([courseId])
+  @@map("enrollments")
+}
+
+model Announcement {
+  id        String               @id @default(uuid())
+  title     String
+  message   String
+  category  AnnouncementCategory @default(GENERAL)
+  priority  AnnouncementPriority @default(NORMAL)
+  authorId  String?              @map("author_id")
+  author    User?                @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt DateTime             @default(now()) @map("created_at")
+  updatedAt DateTime             @updatedAt @map("updated_at")
+
+  @@index([category])
+  @@map("announcements")
+}

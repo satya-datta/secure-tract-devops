@@ -8,10 +8,13 @@ pipeline {
   }
 
   environment {
-    IMAGE_TAG      = "${env.BUILD_NUMBER}"
-    BACKEND_IMAGE  = "securetrack-backend"
-    FRONTEND_IMAGE = "securetrack-frontend"
-    REPORTS_DIR    = "security-reports"
+    IMAGE_TAG        = "${env.BUILD_NUMBER}"
+    BACKEND_IMAGE    = "securetrack-backend"
+    FRONTEND_IMAGE   = "securetrack-frontend"
+    DOCKERHUB_USER   = "satyadatta"
+    BACKEND_REPO     = "satyadatta/securetrack-backend"
+    FRONTEND_REPO    = "satyadatta/securetrack-frontend"
+    REPORTS_DIR      = "security-reports"
   }
 
   stages {
@@ -80,7 +83,26 @@ pipeline {
           docker build --target production -t "${FRONTEND_IMAGE}:${IMAGE_TAG}" ./frontend
           docker tag "${BACKEND_IMAGE}:${IMAGE_TAG}" "${BACKEND_IMAGE}:latest"
           docker tag "${FRONTEND_IMAGE}:${IMAGE_TAG}" "${FRONTEND_IMAGE}:latest"
+          docker tag "${BACKEND_IMAGE}:${IMAGE_TAG}" "${BACKEND_REPO}:${IMAGE_TAG}"
+          docker tag "${FRONTEND_IMAGE}:${IMAGE_TAG}" "${FRONTEND_REPO}:${IMAGE_TAG}"
+          docker tag "${BACKEND_IMAGE}:latest" "${BACKEND_REPO}:latest"
+          docker tag "${FRONTEND_IMAGE}:latest" "${FRONTEND_REPO}:latest"
         '''
+      }
+    }
+
+    stage('Push to Docker Hub') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+          sh '''
+            echo "${DH_PASS}" | docker login -u "${DH_USER}" --password-stdin
+            docker push "${BACKEND_REPO}:${IMAGE_TAG}"
+            docker push "${FRONTEND_REPO}:${IMAGE_TAG}"
+            docker push "${BACKEND_REPO}:latest"
+            docker push "${FRONTEND_REPO}:latest"
+            docker logout
+          '''
+        }
       }
     }
 
@@ -112,4 +134,3 @@ pipeline {
     }
   }
 }
-

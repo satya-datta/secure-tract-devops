@@ -158,6 +158,11 @@ export default function App() {
     users: 'User Access Control',
     profile: 'My Profile & Security',
     health: 'System Health & Diagnostics',
+    courses: 'Courses',
+    assignments: 'Assignments',
+    grades: 'Grades',
+    attendance: 'Attendance',
+    announcements: 'Announcements',
   };
 
   return (
@@ -303,6 +308,19 @@ export default function App() {
           {activeView === 'profile' ? <ProfilePage onNotify={notify} /> : null}
 
           {activeView === 'health' ? <SystemHealthPanel health={health} /> : null}
+
+          {['courses', 'assignments', 'grades', 'attendance', 'announcements'].includes(activeView) ? (
+            <div className="card">
+              <div className="card-header">
+                <h2 className="card-title">{viewTitles[activeView]}</h2>
+              </div>
+              <div className="card-body">
+                <p style={{ color: 'var(--text-muted)' }}>
+                  Module scaffolded. Backend endpoints available at /api/courses and /api/announcements.
+                </p>
+              </div>
+            </div>
+          ) : null}
         </main>
       </div>
 

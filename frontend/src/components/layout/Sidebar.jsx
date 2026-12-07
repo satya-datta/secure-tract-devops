@@ -6,6 +6,11 @@ import {
   Activity,
   ShieldCheck,
   LogOut,
+  BookOpen,
+  ClipboardList,
+  GraduationCap,
+  CalendarCheck,
+  Megaphone,
 } from 'lucide-react';
 
 export default function Sidebar({
@@ -23,12 +28,19 @@ export default function Sidebar({
         { id: 'overview', label: 'Admin Dashboard', icon: LayoutDashboard },
         { id: 'students', label: 'Student Directory', icon: Users },
         { id: 'users', label: 'User Access Control', icon: UserCog },
+        { id: 'courses', label: 'Courses', icon: BookOpen },
+        { id: 'announcements', label: 'Announcements', icon: Megaphone },
         { id: 'profile', label: 'My Profile', icon: UserCircle },
         { id: 'health', label: 'System Health', icon: Activity },
       ]
     : [
-        { id: 'overview', label: 'Student Dashboard', icon: LayoutDashboard },
+        { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
         { id: 'profile', label: 'My Profile', icon: UserCircle },
+        { id: 'courses', label: 'My Courses', icon: BookOpen },
+        { id: 'assignments', label: 'Assignments', icon: ClipboardList },
+        { id: 'grades', label: 'Grades', icon: GraduationCap },
+        { id: 'attendance', label: 'Attendance', icon: CalendarCheck },
+        { id: 'announcements', label: 'Announcements', icon: Megaphone },
         { id: 'health', label: 'System Health', icon: Activity },
       ];
 
